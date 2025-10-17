@@ -1,0 +1,99 @@
+### =============================
+###  API 1: Register a new user
+### =============================
+POST http://localhost:3000/register/
+Content-Type: application/json
+
+{
+  "username": "adam_richard",
+  "password": "richard_567",
+  "name": "Adam Richard",
+  "gender": "male"
+}
+
+
+### =============================
+###  API 2: Login a user
+### =============================
+POST http://localhost:3000/login/
+Content-Type: application/json
+
+{
+  "username": "JoeBiden",
+  "password": "biden@123"
+}
+
+### 
+# Copy the jwtToken returned from the above response 
+# and replace {{token}} with that token below to test further APIs.
+###
+
+@token = YOUR_JWT_TOKEN_HERE
+
+
+### =============================
+###  API 3: Latest Tweets Feed
+### =============================
+GET http://localhost:3000/user/tweets/feed/
+Authorization: Bearer {{token}}
+
+
+### =============================
+###  API 4: List of Following
+### =============================
+GET http://localhost:3000/user/following/
+Authorization: Bearer {{token}}
+
+
+### =============================
+###  API 5: List of Followers
+### =============================
+GET http://localhost:3000/user/followers/
+Authorization: Bearer {{token}}
+
+
+### =============================
+###  API 6: Get Tweet by ID
+### =============================
+GET http://localhost:3000/tweets/2/
+Authorization: Bearer {{token}}
+
+
+### =============================
+###  API 7: Get Likes of Tweet
+### =============================
+GET http://localhost:3000/tweets/2/likes/
+Authorization: Bearer {{token}}
+
+
+### =============================
+###  API 8: Get Replies of Tweet
+### =============================
+GET http://localhost:3000/tweets/2/replies/
+Authorization: Bearer {{token}}
+
+
+### =============================
+###  API 9: Get My Tweets
+### =============================
+GET http://localhost:3000/user/tweets/
+Authorization: Bearer {{token}}
+
+
+### =============================
+###  API 10: Create a Tweet
+### =============================
+POST http://localhost:3000/user/tweets/
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "tweet": "The Mornings..."
+}
+
+
+### =============================
+###  API 11: Delete a Tweet
+### =============================
+DELETE http://localhost:3000/tweets/5/
+Authorization: Bearer {{token}}
